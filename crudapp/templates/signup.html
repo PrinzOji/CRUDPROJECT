@@ -3,53 +3,105 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up - Student Management System</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+    <title>Sign Up - Student Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .auth-container { width: 100%; max-width: 550px; }
+        .auth-card { background: white; border-radius: 15px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); overflow: hidden; animation: slideIn 0.5s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .auth-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 20px; text-align: center; }
+        .auth-header h1 { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+        .auth-header p { font-size: 14px; opacity: 0.9; margin: 0; }
+        .auth-body { padding: 40px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: #333; font-size: 14px; }
+        .form-control { border: 2px solid #e0e0e0; border-radius: 8px; padding: 12px 15px; font-size: 14px; transition: all 0.3s; }
+        .form-control:focus { border-color: #667eea; box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.1); }
+        .btn-signup { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; color: white; font-weight: 700; padding: 12px; border-radius: 8px; width: 100%; transition: all 0.3s; cursor: pointer; }
+        .btn-signup:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4); color: white; }
+        .auth-footer { text-align: center; padding: 0 40px 30px; }
+        .auth-footer p { color: #666; font-size: 14px; margin: 0; }
+        .auth-footer a { color: #667eea; font-weight: 600; text-decoration: none; }
+        .auth-footer a:hover { color: #764ba2; text-decoration: underline; }
+        .alert { border-radius: 8px; border: none; margin-bottom: 20px; }
+        .help-text { font-size: 12px; color: #666; margin-top: 5px; }
+        .errorlist { list-style: none; padding: 0; margin: 0; color: #c33; font-size: 13px; margin-top: 5px; }
+        .password-requirements { font-size: 12px; color: #666; margin-top: 8px; }
+        .password-requirements li { margin: 3px 0; }
+    </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg">
-        <div class="container-lg">
-            <a class="navbar-brand" href="/">StudentHub</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-        </div>
-    </nav>
-
     <div class="auth-container">
-        <div class="auth-card fade-in">
-            <div class="auth-card-header">
-                <h1><i class="fas fa-user-plus"></i></h1>
-                <h2 style="font-size: 1.8rem;">Create Account</h2>
-                <p style="margin: 0; opacity: 0.9;">Join our student management system</p>
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1><i class="fas fa-user-plus"></i> Create Account</h1>
+                <p>Join our student management system</p>
             </div>
-            <div class="auth-card-body">
-                <form action="{% url 'signup' %}" method="post">{% csrf_token %}
-                    <div class="mb-3">
-                        <label class="form-label"><i class="fas fa-user"></i> Username</label>
-                        <input type="text" class="form-control" placeholder="Choose a username" name="username" required>
+            <div class="auth-body">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="{{ form.first_name.id_for_label }}">First Name</label>
+                        {{ form.first_name }}
+                        {% if form.first_name.errors %}<ul class="errorlist">{% for error in form.first_name.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
                     </div>
-
-                    <div class="mb-3">
-                        <label class="form-label"><i class="fas fa-lock"></i> Password</label>
-                        <input type="password" class="form-control" placeholder="Create a strong password" name="password" required>
+                    <div class="form-group">
+                        <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+                        {{ form.last_name }}
+                        {% if form.last_name.errors %}<ul class="errorlist">{% for error in form.last_name.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
                     </div>
-
-                    <button class="btn btn-primary w-100 py-2 mt-3" type="submit">
-                        <i class="fas fa-user-check"></i> Create Account
-                    </button>
+                    <div class="form-group">
+                        <label for="{{ form.email.id_for_label }}">Email Address</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}<ul class="errorlist">{% for error in form.email.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.username.id_for_label }}">Username</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}<ul class="errorlist">{% for error in form.username.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.password1.id_for_label }}">Password</label>
+                        {{ form.password1 }}
+                        <ul class="password-requirements">
+                            <li>✓ At least 8 characters long</li>
+                            <li>✓ Not similar to your username</li>
+                            <li>✓ Not a commonly used password</li>
+                        </ul>
+                        {% if form.password1.errors %}<ul class="errorlist">{% for error in form.password1.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+                        {{ form.password2 }}
+                        {% if form.password2.errors %}<ul class="errorlist">{% for error in form.password2.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                    <button type="submit" class="btn-signup"><i class="fas fa-user-check"></i> Create Account</button>
                 </form>
-
-                <div class="text-center mt-4">
-                    <p>Already have an account? <a href="{% url 'login' %}" class="auth-link">Sign in here</a></p>
-                </div>
+            </div>
+            <div class="auth-footer">
+                <p>Already have an account? <a href="{% url 'login' %}">Sign In</a></p>
             </div>
         </div>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
